@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { ethers } from "ethers";
 import {
@@ -7,9 +8,15 @@ import {
   mockUSDTAddress,
 } from "../lib/constants";
 
+// Define the type for the Ethereum provider
+interface EthereumProvider {
+  request: (args: { method: string; params?: unknown[] }) => Promise<unknown>;
+  // Add other properties/methods as needed
+}
+
 declare global {
   interface Window {
-    ethereum?: any;
+    ethereum?: EthereumProvider;
   }
 }
 
@@ -48,9 +55,10 @@ export function useSubscribe() {
 
       setTxHash(tx.hash);
       return tx;
-    } catch (err: any) {
-      setError(err.message || "Transaction failed");
-      throw err;
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : "Transaction failed";
+      setError(errorMessage);
+      throw new Error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -80,7 +88,7 @@ export function useSubscribe() {
       // Approve USDT
       const approveTx = await usdt.approve(
         subscriptionAddress,
-        ethers.parseUnits(usdtAmount, 18) // Adjust decimals if USDT has 6
+        ethers.parseUnits(usdtAmount, 6) // USDT typically uses 6 decimals
       );
       await approveTx.wait();
 
@@ -90,9 +98,10 @@ export function useSubscribe() {
 
       setTxHash(tx.hash);
       return tx;
-    } catch (err: any) {
-      setError(err.message || "Transaction failed");
-      throw err;
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : "Transaction failed";
+      setError(errorMessage);
+      throw new Error(errorMessage);
     } finally {
       setLoading(false);
     }

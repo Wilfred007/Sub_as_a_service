@@ -1,20 +1,17 @@
-import React, { useState } from "react";
-import { useAdmin } from "../hooks/useAdmin";
-// import { useAdmin } from "../hooks/useAdmin";
-
 const CreatePlanForm: React.FC = () => {
   const { createPlan, loading, error, txHash } = useAdmin();
 
+  const [planName, setPlanName] = useState("");
   const [ethPrice, setEthPrice] = useState("");
   const [usdtPrice, setUsdtPrice] = useState("");
   const [duration, setDuration] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!ethPrice || !usdtPrice || !duration) return;
+    if (!planName || !ethPrice || !usdtPrice || !duration) return;
 
     try {
-      await createPlan(ethPrice, usdtPrice, parseInt(duration));
+      await createPlan(planName, ethPrice, usdtPrice, parseInt(duration));
       alert("Plan created successfully!");
     } catch (err) {
       console.error(err);
@@ -24,6 +21,14 @@ const CreatePlanForm: React.FC = () => {
   return (
     <form onSubmit={handleSubmit} className="p-4 border rounded w-96 space-y-4">
       <h2 className="text-xl font-bold">Create Subscription Plan</h2>
+
+      <input
+        type="text"
+        placeholder="Plan Name (e.g. Premium)"
+        value={planName}
+        onChange={(e) => setPlanName(e.target.value)}
+        className="border p-2 w-full"
+      />
 
       <input
         type="text"
@@ -71,5 +76,3 @@ const CreatePlanForm: React.FC = () => {
     </form>
   );
 };
-
-export default CreatePlanForm;

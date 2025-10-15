@@ -32,7 +32,7 @@ interface Subscription {
 }
 
 export default function UserDashboard() {
-  const [transactions, setTransactions] = useState<Transaction[]>([
+  const [transactions] = useState<Transaction[]>([
     {
       id: "1",
       hash: "0x1234...5678",
@@ -69,7 +69,7 @@ export default function UserDashboard() {
     },
   ])
 
-  const [subscription, setSubscription] = useState<Subscription>({
+  const [subscription] = useState<Subscription>({
     id: "1",
     planName: "Pro Plan",
     status: "active",

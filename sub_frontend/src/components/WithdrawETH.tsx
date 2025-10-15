@@ -15,7 +15,7 @@ export default function WithdrawETH() {
   const [amount, setAmount] = useState("");
 
   // Read user balance from ethBalances mapping
-  const { data: balance, refetch } = useReadContract({
+  const { data: balance, } = useReadContract({
     address: subscriptionAddress,
     abi: subscriptionAbi,
     functionName: "ethBalances",
@@ -43,7 +43,7 @@ export default function WithdrawETH() {
       {/* Current Balance */}
       <div className="text-gray-700">
         <span className="font-medium">Your Balance: </span>
-        {balance ? `${formatEther(balance)} ETH` : "0.0 ETH"}
+        {balance && typeof balance === 'bigint' ? `${formatEther(balance)} ETH` : "0.0 ETH"}
       </div>
 
       {/* Input */}
@@ -68,12 +68,12 @@ export default function WithdrawETH() {
       {isLoading && <p className="text-sm text-gray-500">Transaction pending...</p>}
       {isSuccess && (
         <p className="text-sm text-green-600">
-          ✅ Withdrawal successful! (Tx: {hash?.slice(0, 6)}…{hash?.slice(-4)})
+          Withdrawal successful! (Tx: {hash?.slice(0, 6)}…{hash?.slice(-4)})
         </p>
       )}
       {error && (
         <p className="text-sm text-red-600">
-          ⚠️ Error: {(error as Error).message}
+          Error: {(error as Error).message}
         </p>
       )}
     </div>

@@ -1,10 +1,10 @@
-import Home from '@/components/admin'
+import SubscriptionPlanCreator from '@/components/admin'
 import React from 'react'
 
 const page = () => {
   return (
     <div>
-     <Home/>   
+     <SubscriptionPlanCreator/>   
     </div>
   )
 }

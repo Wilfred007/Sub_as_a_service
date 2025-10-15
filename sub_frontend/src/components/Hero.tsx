@@ -115,7 +115,7 @@ export default function Hero() {
             <div className="flex justify-between items-center mb-8">
               <div>
                 <h2 className="text-3xl font-bold text-card-foreground mb-2 text-white">Choose Your Path</h2>
-                <p className="text-muted-foreground text-white">Select how you'd like to join our Web3 subscription platform</p>
+                <p className="text-muted-foreground text-white">Select how you would like to join our Web3 subscription platform</p>
               </div>
               <Button
                 variant="ghost"

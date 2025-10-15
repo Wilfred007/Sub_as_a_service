@@ -57,7 +57,7 @@ export default function AdminDashboard() {
               address: subscriptionAddress as `0x${string}`,
               abi: subscriptionAbi,
               functionName: "withdrawETH",
-              args: [ethBalance?.value ?? 0n],
+              args: [ethBalance?.value ?? BigInt(0)],
             })
           }
           className="mt-2 px-4 py-2 bg-indigo-600 text-white rounded-lg"

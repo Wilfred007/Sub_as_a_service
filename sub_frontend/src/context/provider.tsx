@@ -24,12 +24,11 @@ const metadata = {
 }
 
 // Create the modal
-const modal = createAppKit({
+createAppKit({
   adapters: [wagmiAdapter],
   projectId,
   networks: [mainnet, arbitrum, liskSepolia],
-  defaultNetwork: mainnet,
-  metadata: metadata,
+  metadata,
   features: {
     analytics: true // Optional - defaults to your Cloud configuration
   }
